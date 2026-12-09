@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AC Smart Control</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Glassmorphism Control Panel -->
+        <div class="remote-glass">
+            <div class="header">
+                <div class="header-title">
+                    <h2>Smart AC</h2>
+                    <div class="status-indicator on"></div>
+                    <button id="btn-timer-open" class="btn-icon" style="margin-left:5px; position:relative;" aria-label="Hẹn giờ">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15.5 14"/>
+                        </svg>
+                        <span id="timer-badge" class="timer-badge"></span>
+                    </button>
+                </div>
+                <select id="protocol-select" class="glass-select glass-select-sm" aria-label="Hãng điều hòa">
+                    <option value="DAIKIN">Daikin</option>
+                    <option value="PANASONIC">Panasonic</option>
+                    <option value="LG">LG</option>
+                    <option value="SAMSUNG">Samsung</option>
+                    <option value="MITSUBISHI">Mitsubishi</option>
+                    <option value="TOSHIBA">Toshiba</option>
+                </select>
+            </div>
+
+            <div class="temp-display">
+                <span id="temp-value">28</span><span class="celsius">°C</span>
+            </div>
+
+            <div class="temp-controls">
+                <button class="btn-circle" id="btn-minus" aria-label="Giảm nhiệt độ">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </button>
+                <div class="power-wrapper">
+                    <button class="btn-power active" id="btn-power" aria-label="Bật/Tắt nguồn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                            <line x1="12" y1="2.5" x2="12" y2="12"/>
+                            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                        </svg>
+                    </button>
+                </div>
+                <button class="btn-circle" id="btn-plus" aria-label="Tăng nhiệt độ">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="controls-grid">
+                <!-- Mode -->
+                <div class="control-group">
+                    <span class="group-label">Chế độ (Mode)</span>
+                    <div class="options mode-options">
+                        <button class="opt-btn active" data-val="cool" aria-label="Làm lạnh">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="2" x2="12" y2="22"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                                <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+                                <polyline points="9 4 12 7 15 4"/>
+                                <polyline points="9 20 12 17 15 20"/>
+                                <polyline points="4 9 7 12 4 15"/>
+                                <polyline points="20 9 17 12 20 15"/>
+                            </svg>
+                        </button>
+                        <button class="opt-btn" data-val="heat" aria-label="Sưởi ấm">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M12.7 2.3a.75.75 0 0 0-1.22.25c-.55 1.45-1.58 2.66-2.83 3.91C6.5 8.6 5 10.6 5 13.75 5 17.75 8.13 21 12 21s7-3.25 7-7.25c0-3.57-1.92-6.12-3.95-8.55-.8-1-1.6-1.95-2.35-2.9ZM12 19a3.25 3.25 0 0 1-3.25-3.25c0-1.37.78-2.46 1.75-3.45.45.85 1.1 1.45 1.9 1.75-.15-1.2.25-2.35 1.1-3.3 1.08 1.25 1.75 2.55 1.75 4.0A3.25 3.25 0 0 1 12 19Z"/>
+                            </svg>
+                        </button>
+                        <button class="opt-btn" data-val="dry" aria-label="Hút ẩm">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </button>
+                        <button class="opt-btn" data-val="fan" aria-label="Quạt">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/>
+                                <path d="M12.8 9.2c2.2-.3 4.7-2 4.7-4.5C17.5 2.7 15.6 2 13.8 2c-2.5 0-3.8 1.7-3.2 4.5.3 1.2.9 2.2 1.4 2.7h.8Z"/>
+                                <path d="M14.8 12.8c.3 2.2 2 4.7 4.5 4.7 2 0 2.7-1.9 2.7-3.7 0-2.5-1.7-3.8-4.5-3.2-1.2.3-2.2.9-2.7 1.4v.8Z"/>
+                                <path d="M11.2 14.8c-2.2.3-4.7 2-4.7 4.5 0 2 1.9 2.7 3.7 2.7 2.5 0 3.8-1.7 3.2-4.5-.3-1.2-.9-2.2-1.4-2.7h-.8Z"/>
+                                <path d="M9.2 11.2c-.3-2.2-2-4.7-4.5-4.7-2 0-2.7 1.9-2.7 3.7 0 2.5 1.7 3.8 4.5 3.2 1.2-.3 2.2-.9 2.7-1.4v-.8Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fan Speed -->
+                <div class="control-group">
+                    <span class="group-label">Quạt gió (Fan)</span>
+                    <div class="options fan-options">
+                        <button class="opt-btn" data-val="auto">Auto</button>
+                        <button class="opt-btn" data-val="low">1</button>
+                        <button class="opt-btn" data-val="medium">2</button>
+                        <button class="opt-btn active" data-val="high">3</button>
+                    </div>
+                </div>
+
+                <!-- Swing -->
+                <div class="control-group">
+                    <span class="group-label">Cửa gió (Swing)</span>
+                    <div class="options swingv-options">
+                        <button class="opt-btn" data-val="auto">Chuyển động</button>
+                        <button class="opt-btn active" data-val="off">Dừng</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-status-bar">
+                <div id="ws-status" class="status-pill connecting">
+                    <span class="status-dot"></span>
+                    <span id="ws-status-text">Đang kết nối...</span>
+                </div>
+                <div id="ntp-status" class="status-pill ntp-pending">
+                    <span id="ntp-status-text">Đang chờ NTP</span>
+                </div>
+            </div>
+
+            <div id="toast-msg" class="toast">Trạng thái</div>
+
+            <!-- Timer Modal -->
+            <div id="timer-modal" class="modal-overlay">
+                <div class="modal-content">
+                    <h3>Hẹn giờ thông minh</h3>
+                    <div id="timer-ntp-warning" class="ntp-warning" style="display:none;">
+                        Thiết bị chưa đồng bộ giờ Internet (NTP). Hẹn giờ chỉ hoạt động khi có kết nối mạng.
+                    </div>
+                    <div class="control-group">
+                        <label for="timer-action">Hành động</label>
+                        <select id="timer-action" class="glass-select" style="width:100%; margin-bottom:15px; padding: 12px 15px;">
+                            <option value="power_off">Tắt máy lạnh</option>
+                            <option value="power_on">Bật máy lạnh</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="timer-time">Vào lúc</label>
+                        <input type="time" id="timer-time" class="glass-select" style="width:100%; margin-bottom:15px; padding: 12px 15px; color-scheme: dark;">
+                    </div>
+                    <div class="control-group" style="display:flex; align-items:center; margin-bottom:20px;">
+                        <input type="checkbox" id="timer-repeat" style="width: 20px; height: 20px; margin-right: 10px; cursor: pointer;">
+                        <label for="timer-repeat" style="margin: 0; cursor: pointer; user-select: none;">Lặp lại hàng ngày</label>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button id="btn-timer-cancel" class="btn-primary" style="background:var(--danger); box-shadow:0 8px 25px var(--danger-glow); padding: 12px;">HỦY HẸN GIỜ</button>
+                        <button id="btn-timer-start" class="btn-primary" style="padding: 12px;">BẮT ĐẦU</button>
+                    </div>
+                    <button id="btn-timer-close" class="btn-icon" style="position:absolute; top:20px; right:20px;" aria-label="Đóng">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
